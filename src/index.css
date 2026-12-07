@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The whole palette lives here. "gray" is overridden with warmer neutrals. */
+@theme {
+    --color-brand-50: #eef6f1;
+    --color-brand-100: #d8ebe0;
+    --color-brand-400: #6fbf94;
+    --color-brand-500: #2f8f66;
+    --color-brand-600: #22724f;
+    --color-brand-700: #1b5e41;
+    --color-brand-800: #154a34;
+    --color-brand-950: #0c2419;
+
+    --color-gray-50: #faf9f6;
+    --color-gray-100: #f2f0eb;
+    --color-gray-200: #e5e2da;
+    --color-gray-300: #d3cfc4;
+    --color-gray-400: #a29e93;
+    --color-gray-500: #6f6b62;
+    --color-gray-700: #44423c;
+    --color-gray-800: #2c2b27;
+    --color-gray-900: #1d1c19;
+    --color-gray-950: #141311;
+}
+
+:root { color-scheme: dark; }
+
+@layer components {
+    .input { @apply w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100; }
+    .btn { @apply cursor-pointer rounded-lg bg-brand-700 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-brand-800 disabled:cursor-default disabled:opacity-50; }
+    .btn-light { @apply cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700; }
+    .heading { @apply px-4 pt-4 pb-1 text-xs font-semibold tracking-wide text-brand-600 uppercase dark:text-brand-400; }
+}
